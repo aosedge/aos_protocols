@@ -2021,6 +2021,12 @@
                     "default": null,
                     "description": "The instance number of the service. Starts from 0.",
                     "title": "Instance no"
+                },
+                "version": {
+                    "default": null,
+                    "description": "Version of the item in format of the SemVer. Several versions of an item can be installed on a Unit at the same time: if the field is omitted the logs of all versions are used.",
+                    "title": "Version",
+                    "type": "string"
                 }
             },
             "title": "AosLogFilterV7",

@@ -120,25 +120,6 @@ TypeSubjectIdMandatory = Annotated[
     ),
 ]
 
-TypeSubjectSubjectIdMandatory = Annotated[
-    str,
-    Field(
-        alias='subjectId',
-        title='Subject ID',
-        description='Unique ID of the subject.',
-    ),
-]
-
-TypeSubjectSubjectIdOptional = Annotated[
-    str,
-    Field(
-        default=None,
-        alias='subjectId',
-        title='Subject ID',
-        description='Unique ID of the subject.',
-    ),
-]
-
 TypeInstanceNoMandatory = Annotated[
     int,
     Field(

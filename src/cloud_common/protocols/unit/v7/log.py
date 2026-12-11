@@ -58,6 +58,18 @@ class AosLogFilterV7(AosBaseModel):
 
     instance: TypeInstanceOptional
 
+    version: Annotated[
+        str,
+        Field(
+            default=None,
+            alias='version',
+            description=(
+                'Version of the item in format of the SemVer. Several versions of an item can be installed '
+                'on a Unit at the same time: if the field is omitted the logs of all versions are used.'
+            ),
+        ),
+    ]
+
     @field_serializer('from_timestamp')
     def serialize_from_timestamp(self, from_timestamp: datetime, info):  # noqa: WPS110
         return from_timestamp.isoformat('T', 'seconds')

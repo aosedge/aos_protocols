@@ -38,7 +38,7 @@ class AosEnvVarInstanceStatusV7(AosBaseModel):
     subject: Annotated[
         AosIdentity,
         Field(
-            alias='subjectId',
+            alias='subject',
             description='The identification of the subject.',
         ),
     ]

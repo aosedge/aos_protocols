@@ -1186,7 +1186,7 @@
                     "$ref": "#/$defs/AosIdentity",
                     "description": "Update item identifier."
                 },
-                "subjectId": {
+                "subject": {
                     "$ref": "#/$defs/AosIdentity",
                     "description": "The identification of the subject."
                 },
@@ -1215,7 +1215,7 @@
             },
             "required": [
                 "item",
-                "subjectId",
+                "subject",
                 "instance",
                 "name"
             ],

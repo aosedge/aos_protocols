@@ -9,6 +9,7 @@ from pydantic import BaseModel, Field
 from cloud_common.protocols.unit.v7.common import AosIdentity
 
 from .aos_types import (
+    AosDependency,
     AosResourceAccess,
     AosAlertRules,
 )
@@ -181,5 +182,14 @@ Format of connection string: {service_uid}/[port|port_range]/[tcp|udp]""",
                     'net.core.somaxconn': '256',
                 },
             ],
+        ),
+    ]
+
+    dependencies: Annotated[
+        Optional[list[AosDependency]],
+        Field(
+            default=None,
+            alias='dependencies',
+            description='List of the runtime dependencies.',
         ),
     ]

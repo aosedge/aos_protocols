@@ -150,6 +150,14 @@
   - [Property `AosConfigSchemaV2 > sysctl > anyOf > item 0`](#sysctl_anyOf_i0)
     - [Property `AosConfigSchemaV2 > sysctl > anyOf > item 0 > additionalProperties`](#sysctl_anyOf_i0_additionalProperties)
   - [Property `AosConfigSchemaV2 > sysctl > anyOf > item 1`](#sysctl_anyOf_i1)
+- [![Optional](https://img.shields.io/badge/Optional-yellow) Property `AosConfigSchemaV2 > dependencies`](#dependencies)
+  - [Property `AosConfigSchemaV2 > dependencies > anyOf > item 0`](#dependencies_anyOf_i0)
+    - [AosConfigSchemaV2 > dependencies > anyOf > item 0 > AosDependency](#dependencies_anyOf_i0_items)
+      - [Property `AosConfigSchemaV2 > dependencies > anyOf > item 0 > AosDependency > identity`](#dependencies_anyOf_i0_items_identity)
+      - [Property `AosConfigSchemaV2 > dependencies > anyOf > item 0 > AosDependency > versions`](#dependencies_anyOf_i0_items_versions)
+      - [Property `AosConfigSchemaV2 > dependencies > anyOf > item 0 > AosDependency > includePreRelease`](#dependencies_anyOf_i0_items_includePreRelease)
+      - [Property `AosConfigSchemaV2 > dependencies > anyOf > item 0 > AosDependency > condition`](#dependencies_anyOf_i0_items_condition)
+  - [Property `AosConfigSchemaV2 > dependencies > anyOf > item 1`](#dependencies_anyOf_i1)
 
 **Title:** AosConfigSchemaV2
 
@@ -180,6 +188,7 @@ This schema describes the specification of the
 | - [alertRules](#alertRules )                 | No      | Combination      | No         | -          | Alert rules for the service.                |
 | - [permissions](#permissions )               | No      | Combination      | No         | -          | Permissions                                 |
 | - [sysctl](#sysctl )                         | No      | Combination      | No         | -          | Sysctl                                      |
+| - [dependencies](#dependencies )             | No      | Combination      | No         | -          | Dependencies                                |
 
 ## <a name="created"></a>![Required](https://img.shields.io/badge/Required-blue) Property `AosConfigSchemaV2 > created`
 
@@ -912,6 +921,10 @@ Format of connection string: {service_uid}/[port|port_range]/[tcp|udp]
 | **Type**                  | `object`                                                                    |
 | **Additional properties** | ![Any type: allowed](https://img.shields.io/badge/Any%20type-allowed-green) |
 
+| Property                                                 | Pattern | Type   | Deprecated | Definition | Title/Description |
+| -------------------------------------------------------- | ------- | ------ | ---------- | ---------- | ----------------- |
+| - [](#allowedConnections_anyOf_i0_additionalProperties ) | No      | object | No         | -          | -                 |
+
 ### <a name="allowedConnections_anyOf_i1"></a>Property `AosConfigSchemaV2 > allowedConnections > anyOf > item 1`
 
 |          |        |
@@ -1538,10 +1551,10 @@ Format of connection string: {service_uid}/[port|port_range]/[tcp|udp]
 | -------- | -------- |
 | **Type** | `number` |
 
-| Restrictions |     |
-| ------------ | --- |
-| **Minimum**  | N/A |
-| **Maximum**  | N/A |
+| Restrictions |          |
+| ------------ | -------- |
+| **Minimum**  | &ge; 0   |
+| **Maximum**  | &le; 100 |
 
 ###### <a name="alertRules_anyOf_i0_ram_anyOf_i0_minThreshold_anyOf_i1"></a>Property `AosConfigSchemaV2 > alertRules > anyOf > AosAlertRules > ram > anyOf > AosAlertRulePercents > minThreshold > anyOf > item 1`
 
@@ -1571,10 +1584,10 @@ Format of connection string: {service_uid}/[port|port_range]/[tcp|udp]
 | -------- | -------- |
 | **Type** | `number` |
 
-| Restrictions |     |
-| ------------ | --- |
-| **Minimum**  | N/A |
-| **Maximum**  | N/A |
+| Restrictions |          |
+| ------------ | -------- |
+| **Minimum**  | &ge; 0   |
+| **Maximum**  | &le; 100 |
 
 ###### <a name="alertRules_anyOf_i0_ram_anyOf_i0_maxThreshold_anyOf_i1"></a>Property `AosConfigSchemaV2 > alertRules > anyOf > AosAlertRules > ram > anyOf > AosAlertRulePercents > maxThreshold > anyOf > item 1`
 
@@ -1942,5 +1955,124 @@ Must be one of:
 | -------- | ------ |
 | **Type** | `null` |
 
+## <a name="dependencies"></a>![Optional](https://img.shields.io/badge/Optional-yellow) Property `AosConfigSchemaV2 > dependencies`
+
+**Title:** Dependencies
+
+|                           |                                                                             |
+| ------------------------- | --------------------------------------------------------------------------- |
+| **Type**                  | `combining`                                                                 |
+| **Additional properties** | ![Any type: allowed](https://img.shields.io/badge/Any%20type-allowed-green) |
+| **Default**               | `null`                                                                      |
+
+**Description:** List of the runtime dependencies.
+
+| Any of(Option)                   |
+| -------------------------------- |
+| [item 0](#dependencies_anyOf_i0) |
+| [item 1](#dependencies_anyOf_i1) |
+
+### <a name="dependencies_anyOf_i0"></a>Property `AosConfigSchemaV2 > dependencies > anyOf > item 0`
+
+|          |         |
+| -------- | ------- |
+| **Type** | `array` |
+
+|                      | Array restrictions |
+| -------------------- | ------------------ |
+| **Min items**        | N/A                |
+| **Max items**        | N/A                |
+| **Items unicity**    | False              |
+| **Additional items** | False              |
+| **Tuple validation** | See below          |
+
+| Each item of this array must be               | Description |
+| --------------------------------------------- | ----------- |
+| [AosDependency](#dependencies_anyOf_i0_items) | -           |
+
+#### <a name="dependencies_anyOf_i0_items"></a>AosConfigSchemaV2 > dependencies > anyOf > item 0 > AosDependency
+
+**Title:** AosDependency
+
+|                           |                                                                             |
+| ------------------------- | --------------------------------------------------------------------------- |
+| **Type**                  | `object`                                                                    |
+| **Additional properties** | ![Any type: allowed](https://img.shields.io/badge/Any%20type-allowed-green) |
+| **Defined in**            | #/$defs/AosDependency                                                       |
+
+| Property                                                               | Pattern | Type             | Deprecated | Definition                                       | Title/Description |
+| ---------------------------------------------------------------------- | ------- | ---------------- | ---------- | ------------------------------------------------ | ----------------- |
+| + [identity](#dependencies_anyOf_i0_items_identity )                   | No      | object           | No         | Same as [AosIdentity](#runtimes_anyOf_i0_items ) | AosIdentity       |
+| + [versions](#dependencies_anyOf_i0_items_versions )                   | No      | string           | No         | -                                                | Versions          |
+| - [includePreRelease](#dependencies_anyOf_i0_items_includePreRelease ) | No      | boolean          | No         | -                                                | Includeprerelease |
+| - [condition](#dependencies_anyOf_i0_items_condition )                 | No      | enum (of string) | No         | -                                                | Condition         |
+
+##### <a name="dependencies_anyOf_i0_items_identity"></a>Property `AosConfigSchemaV2 > dependencies > anyOf > item 0 > AosDependency > identity`
+
+**Title:** AosIdentity
+
+|                           |                                                                             |
+| ------------------------- | --------------------------------------------------------------------------- |
+| **Type**                  | `object`                                                                    |
+| **Additional properties** | ![Any type: allowed](https://img.shields.io/badge/Any%20type-allowed-green) |
+| **Same definition as**    | [AosIdentity](#runtimes_anyOf_i0_items)                                     |
+
+**Description:** Identity of the AOS object.
+
+##### <a name="dependencies_anyOf_i0_items_versions"></a>Property `AosConfigSchemaV2 > dependencies > anyOf > item 0 > AosDependency > versions`
+
+**Title:** Versions
+
+|          |          |
+| -------- | -------- |
+| **Type** | `string` |
+
+**Description:** Versions of the AOS object.
+
+**Examples:**
+
+```json
+">=1.0.0,<2.0.0"
+```
+
+```json
+"1.2.3"
+```
+
+##### <a name="dependencies_anyOf_i0_items_includePreRelease"></a>Property `AosConfigSchemaV2 > dependencies > anyOf > item 0 > AosDependency > includePreRelease`
+
+**Title:** Includeprerelease
+
+|             |           |
+| ----------- | --------- |
+| **Type**    | `boolean` |
+| **Default** | `false`   |
+
+**Description:** Include pre-release versions.
+
+##### <a name="dependencies_anyOf_i0_items_condition"></a>Property `AosConfigSchemaV2 > dependencies > anyOf > item 0 > AosDependency > condition`
+
+**Title:** Condition
+
+|             |                    |
+| ----------- | ------------------ |
+| **Type**    | `enum (of string)` |
+| **Default** | `"completed"`      |
+
+**Description:** Condition for dependency of the AOS object.
+
+Must be one of:
+* "started"
+* "healthy"
+* "completed"
+* "before"
+* "after"
+
+### <a name="dependencies_anyOf_i1"></a>Property `AosConfigSchemaV2 > dependencies > anyOf > item 1`
+
+|          |        |
+| -------- | ------ |
+| **Type** | `null` |
+
 ----------------------------------------------------------------------------------------------------------------------------
-Generated using [json-schema-for-humans](https://github.com/coveooss/json-schema-for-humans) on 2026-11-16 at 18:48:33 +0200
+Generated using [json-schema-for-humans](https://github.com/coveooss/json-schema-for-humans) on 2026-12-16 at 21:50:56 +0200

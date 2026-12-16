@@ -22,8 +22,8 @@
                 "minThreshold": {
                     "anyOf": [
                         {
-                            "maximum": 100.0,
-                            "minimum": 0.0,
+                            "maximum": 100,
+                            "minimum": 0,
                             "type": "number"
                         },
                         {
@@ -36,8 +36,8 @@
                 "maxThreshold": {
                     "anyOf": [
                         {
-                            "maximum": 100.0,
-                            "minimum": 0.0,
+                            "maximum": 100,
+                            "minimum": 0,
                             "type": "number"
                         },
                         {
@@ -173,6 +173,48 @@
                 }
             },
             "title": "AosAlertRules",
+            "type": "object"
+        },
+        "AosDependency": {
+            "properties": {
+                "identity": {
+                    "$ref": "#/$defs/AosIdentity",
+                    "description": "Identity of the AOS object."
+                },
+                "versions": {
+                    "description": "Versions of the AOS object.",
+                    "examples": [
+                        ">=1.0.0,<2.0.0",
+                        "1.2.3"
+                    ],
+                    "title": "Versions",
+                    "type": "string"
+                },
+                "includePreRelease": {
+                    "default": false,
+                    "description": "Include pre-release versions.",
+                    "title": "Includeprerelease",
+                    "type": "boolean"
+                },
+                "condition": {
+                    "default": "completed",
+                    "description": "Condition for dependency of the AOS object.",
+                    "enum": [
+                        "started",
+                        "healthy",
+                        "completed",
+                        "before",
+                        "after"
+                    ],
+                    "title": "Condition",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "identity",
+                "versions"
+            ],
+            "title": "AosDependency",
             "type": "object"
         },
         "AosIdentity": {
@@ -704,6 +746,7 @@
         "allowedConnections": {
             "anyOf": [
                 {
+                    "additionalProperties": true,
                     "type": "object"
                 },
                 {
@@ -807,6 +850,22 @@
                 }
             ],
             "title": "Sysctl"
+        },
+        "dependencies": {
+            "anyOf": [
+                {
+                    "items": {
+                        "$ref": "#/$defs/AosDependency"
+                    },
+                    "type": "array"
+                },
+                {
+                    "type": "null"
+                }
+            ],
+            "default": null,
+            "description": "List of the runtime dependencies.",
+            "title": "Dependencies"
         }
     },
     "required": [

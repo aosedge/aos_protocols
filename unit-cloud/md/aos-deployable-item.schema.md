@@ -2057,7 +2057,7 @@ Must be one of:
 |             |                    |
 | ----------- | ------------------ |
 | **Type**    | `enum (of string)` |
-| **Default** | `"completed"`      |
+| **Default** | `"started"`        |
 
 **Description:** Condition for dependency of the AOS object.
 
@@ -2073,4 +2073,4 @@ Must be one of:
 | **Type** | `null` |
 
 ----------------------------------------------------------------------------------------------------------------------------
-Generated using [json-schema-for-humans](https://github.com/coveooss/json-schema-for-humans) on 2026-12-17 at 12:37:22 +0200
+Generated using [json-schema-for-humans](https://github.com/coveooss/json-schema-for-humans) on 2026-12-17 at 21:17:57 +0200

@@ -694,11 +694,11 @@ class AosDependency(BaseModel):
             'completed',
         ],
         Field(
-            default='completed',
+            default='started',
             alias='condition',
             description='Condition for dependency of the AOS object.',
         ),
-    ] = 'completed'
+    ] = 'started'
 
 
 class AosUpdateItem(BaseModel):

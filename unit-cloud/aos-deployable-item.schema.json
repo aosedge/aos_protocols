@@ -197,7 +197,7 @@
                     "type": "boolean"
                 },
                 "condition": {
-                    "default": "completed",
+                    "default": "started",
                     "description": "Condition for dependency of the AOS object.",
                     "enum": [
                         "started",

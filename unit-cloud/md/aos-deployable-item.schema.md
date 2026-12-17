@@ -2065,8 +2065,6 @@ Must be one of:
 * "started"
 * "healthy"
 * "completed"
-* "before"
-* "after"
 
 ### <a name="dependencies_anyOf_i1"></a>Property `AosConfigSchemaV2 > dependencies > anyOf > item 1`
 
@@ -2075,4 +2073,4 @@ Must be one of:
 | **Type** | `null` |
 
 ----------------------------------------------------------------------------------------------------------------------------
-Generated using [json-schema-for-humans](https://github.com/coveooss/json-schema-for-humans) on 2026-12-16 at 21:50:56 +0200
+Generated using [json-schema-for-humans](https://github.com/coveooss/json-schema-for-humans) on 2026-12-17 at 12:37:22 +0200

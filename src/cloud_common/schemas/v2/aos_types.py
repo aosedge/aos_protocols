@@ -692,8 +692,6 @@ class AosDependency(BaseModel):
             'started',
             'healthy',
             'completed',
-            'before',
-            'after',
         ],
         Field(
             default='completed',

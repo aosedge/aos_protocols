@@ -202,9 +202,7 @@
                     "enum": [
                         "started",
                         "healthy",
-                        "completed",
-                        "before",
-                        "after"
+                        "completed"
                     ],
                     "title": "Condition",
                     "type": "string"
